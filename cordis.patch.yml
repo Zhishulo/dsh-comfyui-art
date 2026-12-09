@@ -1,0 +1,29 @@
+# dsh-comfyui-art — loader patch
+#
+# Two rows:
+#   1. comfyui-art      — the host plugin (no tools of its own)
+#   2. comfyui-art-mcp  — the MCP client row that mounts ComfyUI image
+#                         generation as mcp__comfyui-art__*
+#
+# The launcher lives inside this package (bin/comfyui-art-mcp.mjs) and starts the
+# bundled Python server (python/comfy_mcp). requirements: Python 3.10+ with the
+# `mcp` and `httpx` packages, and a running ComfyUI instance.
+#
+# Tool timeout is 15 minutes: one Krea 2 Turbo render takes ~2 minutes on a
+# laptop GPU at 1024x1024 and noticeably longer at 1920x1080.
+
+- insert:
+    - id: comfyui-art
+      name: dsh-comfyui-art
+    - id: comfyui-art-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: comfyui-art
+        transport: stdio
+        command: !!js "process.execPath"
+        args: !!js "(() => { const profile = process.env.DSH_PROFILE_DIR || ctx.dshHomePath('profiles', process.env.DSH_PROFILE || 'desktop'); return [profile + '/node_modules/dsh-comfyui-art/bin/comfyui-art-mcp.mjs']; })()"
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+          COMFY_URL: 'http://127.0.0.1:8188'
+        toolCallTimeoutMs: 900000
+        failOnStartupError: false

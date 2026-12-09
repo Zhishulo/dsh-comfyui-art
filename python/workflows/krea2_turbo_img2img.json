@@ -1,0 +1,251 @@
+{
+  "2": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "VAE · 图像解码模型"
+    }
+  },
+  "5": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "262",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "负面提示词 · 本配置留空"
+    }
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE 解码 · Latent → 图像"
+    }
+  },
+  "7": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": 67162615706439,
+      "steps": 10,
+      "cfg": 1,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "start_at_step": 4,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "262",
+        0
+      ],
+      "positive": [
+        "298",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "单次采样 · 图生图（start_at_step 由 strength 换算）"
+    }
+  },
+  "8": {
+    "inputs": {
+      "image": "reference.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "参考图 · 由 MCP 上传后自动填入"
+    }
+  },
+  "9": {
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1280,
+      "height": 1280,
+      "crop": "disabled"
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "画幅 · 把参考图缩放到目标分辨率"
+    }
+  },
+  "10": {
+    "inputs": {
+      "pixels": [
+        "9",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE 编码 · 参考图 → latent"
+    }
+  },
+  "71": {
+    "inputs": {
+      "filename_prefix": "comfy-mcp/generated",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "生成结果 · 自动保存 PNG"
+    }
+  },
+  "163": {
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "文本编码器 · 类型选 krea2"
+    }
+  },
+  "241": {
+    "inputs": {
+      "lora_name": "50sAtomPunkKrea2Raw.safetensors",
+      "strength_model": 0.6,
+      "strength_clip": 1,
+      "model": [
+        "247",
+        0
+      ],
+      "clip": [
+        "163",
+        0
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "LoRA 01 · Krea in Real"
+    }
+  },
+  "242": {
+    "inputs": {
+      "lora_name": "sci-fi-environments-krea-2-base.safetensors",
+      "strength_model": 0.6,
+      "strength_clip": 1,
+      "model": [
+        "241",
+        0
+      ],
+      "clip": [
+        "241",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "LoRA 02 · NIJISIS"
+    }
+  },
+  "247": {
+    "inputs": {
+      "unet_name": "krea2_turbo_nvfp4.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "主模型 · Krea 2 Turbo"
+    }
+  },
+  "257": {
+    "inputs": {
+      "lora_name": "ErenARIK_v1.safetensors",
+      "strength_model": 0.6,
+      "strength_clip": 1,
+      "model": [
+        "242",
+        0
+      ],
+      "clip": [
+        "242",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "LoRA 03 · kieed"
+    }
+  },
+  "262": {
+    "inputs": {
+      "lora_name": "anime-sketch-style-krea-krea-2-base-epoch-05.safetensors",
+      "strength_model": 0.8,
+      "strength_clip": 1,
+      "model": [
+        "257",
+        0
+      ],
+      "clip": [
+        "257",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "LoRA 04 · kazutake hazano"
+    }
+  },
+  "298": {
+    "inputs": {
+      "text": [
+        "300",
+        0
+      ],
+      "clip": [
+        "262",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  },
+  "300": {
+    "inputs": {
+      "string_a": "masterpiece,very aesthetic,Kani2reR，NijiSIS,4x0style.",
+      "string_b": "",
+      "delimiter": " ,"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "连接"
+    }
+  }
+}

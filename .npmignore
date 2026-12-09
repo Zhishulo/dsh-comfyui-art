@@ -1,0 +1,6 @@
+# keep the tarball free of local build noise
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+*.log
+.DS_Store

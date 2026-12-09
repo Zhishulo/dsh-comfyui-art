@@ -1,0 +1,54 @@
+{
+  "name": "dsh-comfyui-art",
+  "version": "0.2.0",
+  "description": "ComfyUI image-generation MCP server for DeepSeek Harness, Codex and any MCP client: switchable Krea 2 Turbo text-to-image / image-to-image workflows plus a zero-dependency launcher.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "comfyui-art-mcp": "./bin/comfyui-art-mcp.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "bin",
+    "lib",
+    "python",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "python python/tests/run_tests.py",
+    "diagnose": "node bin/comfyui-art-mcp.mjs --diagnose",
+    "check": "node --check bin/comfyui-art-mcp.mjs && node --check lib/index.js",
+    "prepack": "node scripts/prepack.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "model-context-protocol",
+    "comfyui",
+    "image-generation",
+    "game-art",
+    "krea"
+  ],
+  "author": "Zhishulo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zhishulo/dsh-comfyui-art.git"
+  },
+  "homepage": "https://github.com/Zhishulo/dsh-comfyui-art#readme",
+  "bugs": {
+    "url": "https://github.com/Zhishulo/dsh-comfyui-art/issues"
+  }
+}
