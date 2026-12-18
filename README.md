@@ -7,6 +7,8 @@ DeepSeek Harness、Codex、Claude Desktop、Cursor 等任何 MCP 客户端都可
 - 服务端实现为 Python（FastMCP），随包分发，无需另行安装本项目的 Python 包；只需要 Python 3.10+ 与 `mcp`、`httpx`。
 - 既可作为 **DeepSeek Harness 插件**安装（`dsh.bundle`），也可作为普通 **MCP 服务器**被任何客户端拉起。
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/zhishulo/dsh-comfyui-art)](https://m8ven.ai/mcp/zhishulo/dsh-comfyui-art)
+
 ## 能力（MCP 工具）
 
 | 工具 | 说明 |
